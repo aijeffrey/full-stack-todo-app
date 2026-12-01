@@ -50,6 +50,7 @@ app.get("/todos", async (req, res) => {
     res.json(response);
   } catch (err) {
     console.log(err);
+    res.status(500).send("Server Error");
   }
 });
 
@@ -67,7 +68,7 @@ app.post("/todos", async (req, res) => {
     res.status(200).send("Successful");
   } catch (error) {
     console.log(error);
-    res.send(500).send("Server Error");
+    res.status(500).send("Server Error");
   }
 });
 
@@ -84,7 +85,7 @@ app.delete("/todos/:id", async (req, res) => {
     res.status(200).send("Delete successful");
   } catch (error) {
     console.log(error);
-    res.send(500).send("Server Error");
+    res.status(500).send("Server Error");
   }
 });
 
