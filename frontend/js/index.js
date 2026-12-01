@@ -8,7 +8,7 @@ const todayDate = new Date().toLocaleDateString("en-AU", options);
 
 today.innerHTML = todayDate;
 
-const url = "https://full-stack-todo-application-backend2.vercel.app/todos";
+const url = "https://full-stack-todo-app-backend2.vercel.app/todos";
 
 async function getTodos() {
   try {
@@ -109,7 +109,7 @@ async function postHandler() {
 async function deleteItem(id) {
   console.log(id);
   // url parameters
-  const deleteUrl = `https://full-stack-todo-application-backend2.vercel.app/todos/${id}`;
+  const deleteUrl = `https://full-stack-todo-app-backend2.vercel.app/todos/${id}`;
   //   console.log(url);
 
   try {
@@ -138,7 +138,7 @@ async function updateItem(itemToUpdate) {
 
   isUpdating = true;
 
-  const updateURL = `https://full-stack-todo-application-backend2.vercel.app/todos/${_id}`;
+  const updateURL = `https://full-stack-todo-app-backend2.vercel.app/todos/${_id}`;
 
   input.value = text;
 
