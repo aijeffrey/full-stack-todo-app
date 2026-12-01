@@ -8,7 +8,7 @@ const todayDate = new Date().toLocaleDateString("en-AU", options);
 
 today.innerHTML = todayDate;
 
-const url = "https://full-stack-todo-application-backend.vercel.app/todos";
+const url = "https://full-stack-todo-application-backend2.vercel.app/todos";
 
 async function getTodos() {
   try {
@@ -77,6 +77,7 @@ addButton.addEventListener("click", async function () {
     postHandler();
   } else {
     updateItem(newItem);
+    window.location.href = "/";
   }
 });
 
@@ -95,7 +96,7 @@ async function postHandler() {
 
     if (response.ok) {
       console.log("Successful");
-      window.location.reload();
+      window.location.href = "/";
     } else {
       console.log("Post request unsuccessful");
     }
@@ -108,7 +109,7 @@ async function postHandler() {
 async function deleteItem(id) {
   console.log(id);
   // url parameters
-  const deleteUrl = `https://full-stack-todo-application-backend.vercel.app/todos/${id}`;
+  const deleteUrl = `https://full-stack-todo-application-backend2.vercel.app/todos/${id}`;
   //   console.log(url);
 
   try {
@@ -121,7 +122,7 @@ async function deleteItem(id) {
     if (ItemToBeDeleted.ok) {
       console.log("Item has now been deleted");
       // window.reload();
-      window.location.reload();
+      window.location.href = "/";
     } else {
       console.log("Delete was unsuccessful");
     }
@@ -137,7 +138,7 @@ async function updateItem(itemToUpdate) {
 
   isUpdating = true;
 
-  const updateURL = `https://full-stack-todo-application-backend.vercel.app/todos/${_id}`;
+  const updateURL = `https://full-stack-todo-application-backend2.vercel.app/todos/${_id}`;
 
   input.value = text;
 
@@ -157,7 +158,7 @@ async function updateItem(itemToUpdate) {
     const response = await fetch(updateURL, option);
     if (response.ok) {
       console.log("Update successful");
-      window.location.reload();
+      window.location.href = "/";
     } else {
       console.log("Update failed");
     }
