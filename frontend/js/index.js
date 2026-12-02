@@ -8,7 +8,9 @@ const todayDate = new Date().toLocaleDateString("en-AU", options);
 
 today.innerHTML = todayDate;
 
-const url = "https://full-stack-todo-app-backend2.vercel.app/todos";
+const url = "https://full-stack-todo-app-backend2.vercel.app/todos"; //production - Vercel
+// const url = "https://full-stack-todo-app-bspi.onrender.com/todos"; // production - Render
+// const url = "http://localhost:3000/todos"; // Dev
 
 async function getTodos() {
   try {
@@ -21,9 +23,11 @@ async function getTodos() {
     const response = await fetch(url, options);
     const todos = await response.json();
     // console.log(todos);
+    console.log(todos);
+    const todoContainer = document.querySelector(".todo-items");
+    todoContainer.innerHTML = "";
     todos.forEach((todo) => {
       console.log(todo);
-      const todoContainer = document.querySelector(".todo-items");
 
       const newTask = document.createElement("li");
       newTask.innerHTML = todo.text;
@@ -57,14 +61,13 @@ async function getTodos() {
     console.log(error);
   }
 }
-
-getTodos();
+window.addEventListener("DOMContentLoaded", getTodos);
 
 let isUpdating = false;
 
 let todo;
 const input = document.querySelector(".new-task");
-input.addEventListener("change", function (event) {
+input.addEventListener("change", (event) => {
   event.preventDefault();
   //   console.log(event.target.value);
   todo = event.target.value;
@@ -77,7 +80,6 @@ addButton.addEventListener("click", async function () {
     postHandler();
   } else {
     updateItem(newItem);
-    window.location.href = "/";
   }
 });
 
@@ -96,12 +98,13 @@ async function postHandler() {
 
     if (response.ok) {
       console.log("Successful");
-      window.location.href = "/";
     } else {
       console.log("Post request unsuccessful");
     }
   } catch (error) {
     console.log(error);
+  } finally {
+    document.querySelector(".new-task").value = "";
   }
 }
 
@@ -109,7 +112,7 @@ async function postHandler() {
 async function deleteItem(id) {
   console.log(id);
   // url parameters
-  const deleteUrl = `https://full-stack-todo-app-backend2.vercel.app/todos/${id}`;
+  const deleteUrl = `${url}/${id}`;
   //   console.log(url);
 
   try {
@@ -121,8 +124,6 @@ async function deleteItem(id) {
 
     if (ItemToBeDeleted.ok) {
       console.log("Item has now been deleted");
-      // window.reload();
-      window.location.href = "/";
     } else {
       console.log("Delete was unsuccessful");
     }
@@ -138,7 +139,7 @@ async function updateItem(itemToUpdate) {
 
   isUpdating = true;
 
-  const updateURL = `https://full-stack-todo-app-backend2.vercel.app/todos/${_id}`;
+  const updateURL = `${url}/${_id}`;
 
   input.value = text;
 
@@ -158,7 +159,6 @@ async function updateItem(itemToUpdate) {
     const response = await fetch(updateURL, option);
     if (response.ok) {
       console.log("Update successful");
-      window.location.href = "/";
     } else {
       console.log("Update failed");
     }

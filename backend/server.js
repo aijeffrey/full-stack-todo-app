@@ -1,8 +1,10 @@
 // importing using common js
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
+const port = process.env.PORT || 3000;
 
 // importing using es module
 // import express from "express";
@@ -15,26 +17,24 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(cors("*"));
 
-dotenv.config();
-
 // Importing model
 const TodoModel = require("./model/Todo");
 
-app.listen(3000, function () {
-  console.log("server running at port 3000");
-});
+const connectionString = process.env.MONGODB_URI; //we added name of the database at the end of the string
 
-const connectionString = `mongodb+srv://ajeffrey_db_user:${encodeURIComponent(process.env.PASSWORD)}@todocluster.5n4eg9d.mongodb.net/todoDB`; //we added name of the database at the end of the string
+async function startUp() {
+  mongoose
+    .connect(connectionString)
+    .then(() => {
+      console.log("Connected to the database");
+      app.listen(port, () => {
+        console.log(`server running at port ${port}`);
+      });
+    })
+    .catch((err) => console.log(err));
+}
 
-mongoose
-  .connect(connectionString)
-  .then(() => {
-    console.log("Connected to the database");
-    app.listen(3000, function () {
-      console.log("server running at port 3000");
-    });
-  })
-  .catch((err) => console.log(err));
+startUp();
 
 //   CRUD operations
 
