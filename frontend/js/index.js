@@ -8,19 +8,16 @@ const todayDate = new Date().toLocaleDateString("en-AU", options);
 
 today.innerHTML = todayDate;
 
-const url = "https://full-stack-todo-app-backend2.vercel.app/todos"; //production - Vercel
-// const url = "https://full-stack-todo-app-bspi.onrender.com/todos"; // production - Render
+// const url = "https://full-stack-todo-app-backend2.vercel.app/todos"; //production - Vercel
+const url = "https://full-stack-todo-app-bspi.onrender.com/todos"; // production - Render
 // const url = "http://localhost:3000/todos"; // Dev
 
 async function getTodos() {
   try {
-    const options = {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    };
-    const response = await fetch(url, options);
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
     const todos = await response.json();
     // console.log(todos);
     console.log(todos);
@@ -30,7 +27,7 @@ async function getTodos() {
       console.log(todo);
 
       const newTask = document.createElement("li");
-      newTask.innerHTML = todo.text;
+      newTask.textContent = todo.text;
 
       const buttonDiv = document.createElement("div");
       buttonDiv.classList.add("btns");
@@ -74,12 +71,13 @@ input.addEventListener("change", (event) => {
 });
 
 const addButton = document.querySelector(".submit-btn");
-addButton.addEventListener("click", async function () {
+addButton.addEventListener("click", async function (event) {
+  event.preventDefault();
   //   postHandler();
   if (!isUpdating) {
-    postHandler();
+    await postHandler();
   } else {
-    updateItem(newItem);
+    await updateItem(newItem);
   }
 });
 
