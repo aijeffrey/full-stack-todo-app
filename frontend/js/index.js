@@ -96,6 +96,7 @@ async function postHandler() {
 
     if (response.ok) {
       console.log("Successful");
+      await getTodos();
     } else {
       console.log("Post request unsuccessful");
     }
@@ -122,6 +123,7 @@ async function deleteItem(id) {
 
     if (ItemToBeDeleted.ok) {
       console.log("Item has now been deleted");
+      await getTodos();
     } else {
       console.log("Delete was unsuccessful");
     }
@@ -157,6 +159,7 @@ async function updateItem(itemToUpdate) {
     const response = await fetch(updateURL, option);
     if (response.ok) {
       console.log("Update successful");
+      await getTodos();
     } else {
       console.log("Update failed");
     }
