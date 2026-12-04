@@ -1,4 +1,4 @@
-// importing using common js
+// importing frameworks using common js
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
@@ -6,7 +6,7 @@ const dotenv = require("dotenv");
 const mongoose = require("mongoose");
 const port = process.env.PORT || 3000;
 
-// importing using es module
+// an example of importing using es module syntax is seen below
 // import express from "express";
 
 const app = express();
@@ -14,7 +14,6 @@ const app = express();
 // setting middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
 app.use(cors("*"));
 
 // Importing model
@@ -36,10 +35,9 @@ async function startUp() {
 
 startUp();
 
-//   CRUD operations
+// // --------------------------------------------------------------------------------CRUD OPERATIONS
 
-// get method
-// Read method
+// --------------------------------------------------------------------------------API GET REQUEST
 app.get("/todos", async (req, res) => {
   // res.send("Hello Perth!");
   try {
@@ -54,7 +52,7 @@ app.get("/todos", async (req, res) => {
   }
 });
 
-// Create method
+// --------------------------------------------------------------------------------API POST REQUEST
 app.post("/todos", async (req, res) => {
   try {
     console.log(req.body);
@@ -72,7 +70,7 @@ app.post("/todos", async (req, res) => {
   }
 });
 
-// Delete method
+// --------------------------------------------------------------------------------API DELETE REQUEST
 app.delete("/todos/:id", async (req, res) => {
   try {
     let id = req.params.id;
@@ -89,6 +87,7 @@ app.delete("/todos/:id", async (req, res) => {
   }
 });
 
+// --------------------------------------------------------------------------------API PUT REQUEST
 app.put("/todos/:id", async (req, res) => {
   try {
     const id = req.params.id;

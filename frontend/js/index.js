@@ -1,5 +1,5 @@
 // alert("Hello");
-
+// // ----------------------------------------------------------------------DATE HEADER------------------------------------------------
 const today = document.querySelector(".today");
 
 const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
@@ -7,11 +7,12 @@ const options = { weekday: "long", year: "numeric", month: "long", day: "numeric
 const todayDate = new Date().toLocaleDateString("en-AU", options);
 
 today.innerHTML = todayDate;
-
+//----------------------------------------------------------------------URLs------------------------------------------------
 // const url = "https://full-stack-todo-app-backend2.vercel.app/todos"; //production - Vercel
 const url = "https://full-stack-todo-app-bspi.onrender.com/todos"; // production - Render
 // const url = "http://localhost:3000/todos"; // Dev
 
+// ----------------------------------------------------------------------GET REQUEST------------------------------------------------
 async function getTodos() {
   try {
     const response = await fetch(url);
@@ -25,7 +26,7 @@ async function getTodos() {
     todoContainer.innerHTML = "";
     todos.forEach((todo) => {
       console.log(todo);
-
+      // Appends the new task as per the existing formatting
       const newTask = document.createElement("li");
       newTask.textContent = todo.text;
 
@@ -48,7 +49,7 @@ async function getTodos() {
         console.log("delete button clicked");
         deleteItem(todo._id);
       });
-
+      //   update button event listener
       updateButton.addEventListener("click", function () {
         console.log("got clicked");
         updateItem(todo);
@@ -62,14 +63,16 @@ window.addEventListener("DOMContentLoaded", getTodos);
 
 let isUpdating = false;
 
+//
 let todo;
 const input = document.querySelector(".new-task");
 input.addEventListener("change", (event) => {
   event.preventDefault();
-  //   console.log(event.target.value);
+  // console.log(event.target.value);
   todo = event.target.value;
 });
 
+// ----------------------------------------------------------------------POST REQUEST------------------------------------------------
 const addButton = document.querySelector(".submit-btn");
 addButton.addEventListener("click", async function (event) {
   event.preventDefault();
@@ -107,7 +110,7 @@ async function postHandler() {
   }
 }
 
-// Delete Request
+// ----------------------------------------------------------------------DELETE REQUEST------------------------------------------------
 async function deleteItem(id) {
   console.log(id);
   // url parameters
@@ -132,6 +135,7 @@ async function deleteItem(id) {
   }
 }
 
+// ----------------------------------------------------------------------PUT REQUEST------------------------------------------------
 async function updateItem(itemToUpdate) {
   console.log(itemToUpdate);
 
