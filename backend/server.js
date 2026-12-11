@@ -39,16 +39,15 @@ startUp();
 
 // --------------------------------------------------------------------------------API GET REQUEST
 app.get("/todos", async (req, res) => {
-  // res.send("Hello Perth!");
   try {
     const response = await TodoModel.find({});
 
     console.log(response);
 
     res.json(response);
-  } catch (err) {
-    console.log(err);
-    res.status(500).send("Server Error");
+  } catch (error) {
+    console.log(error);
+    res.status(500).send("Error incurred with retrieving the task");
   }
 });
 
@@ -63,10 +62,10 @@ app.post("/todos", async (req, res) => {
     const newItem = await TodoModel.create(todo);
 
     // res.send("Your post method is working");
-    res.status(200).send("Successful");
+    res.status(200).json({ messsage: "Successfully created a new task" });
   } catch (error) {
     console.log(error);
-    res.status(500).send("Server Error");
+    res.status(500).json({ message: "Error incurred with creating the task" });
   }
 });
 
@@ -80,10 +79,10 @@ app.delete("/todos/:id", async (req, res) => {
       _id: id,
     });
 
-    res.status(200).send("Delete successful");
+    res.status(200).json({ message: "Delete successful" });
   } catch (error) {
     console.log(error);
-    res.status(500).send("Server Error");
+    res.status(500).json({ message: "Error incurred with deleting the task" });
   }
 });
 
@@ -98,9 +97,9 @@ app.put("/todos/:id", async (req, res) => {
     const updateOptions = { text: text };
     const updateItem = await TodoModel.findByIdAndUpdate(id, updateOptions);
 
-    res.status(200).send("Updated item");
+    res.status(200).json({ message: "Updated task" });
   } catch (error) {
     console.log(error);
-    res.status(500).send("Server Error");
+    res.status(500).json({ message: "Error incurred wiith updating the task" });
   }
 });
